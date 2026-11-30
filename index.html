@@ -1,0 +1,768 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Honey Vyz Folio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@300;400;500;600;800&family=Tinos:wght@400&display=swap">
+<style>
+/* Layout: dark folio with white hairline frames. Desktop mirrors pages 1-6 of the source PDF, phone mirrors pages 7-10.
+   Single-look dark design by choice: every color below is explicit. */
+:root {
+  color-scheme: dark;
+  --ink: #0c0c0e;
+  --panel: #151517;
+  --panel-2: #1b1b1e;
+  --line: #f2f2f0;
+  --text: #f6f6f4;
+  --soft: #d4d4d7;
+  --paper: #fdf6ef;
+  --white: #ffffff;
+  --black: #0c0c0e;
+  --f-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Tinos', 'Times New Roman', Times, serif;
+  --f-thin: 'Cormorant Garamond', 'Tinos', Georgia, serif;
+  --gutter: clamp(16px, 2.2vw, 28px);
+  --hdr: clamp(112px, 10.1vw, 132px);
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 300 16px/1.5 var(--f-body);
+  -webkit-text-size-adjust: 100%;
+}
+img { display: block; max-width: 100%; -webkit-user-drag: none; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.site { position: relative; overflow-x: clip; }
+.wrap {
+  width: 100%;
+  max-width: 1308px;
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.j { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* ---------- Header ---------- */
+.top {
+  position: absolute;
+  z-index: 20;
+  top: var(--gutter);
+  left: 0; right: 0;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.frame {
+  max-width: 1252px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  background: rgba(12, 12, 14, .93);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 14px 22px 18px;
+}
+.logo { text-decoration: none; display: flex; flex-direction: column; font-family: var(--f-serif); font-weight: 400; color: var(--white); }
+.logo-1 { font-size: clamp(2rem, 3.75vw, 3.05rem); line-height: 1.04; }
+.logo-2 { font-size: clamp(.95rem, 1.45vw, 1.15rem); line-height: 1.2; }
+.nav { display: flex; gap: clamp(14px, 2.8vw, 34px); padding-bottom: 4px; }
+.nav a { font-size: clamp(.72rem, 1.05vw, .84rem); font-weight: 400; text-decoration: none; color: var(--text); padding: 4px 0; }
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* ---------- Shared bits ---------- */
+.card {
+  position: absolute;
+  margin: 0;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #222;
+  transition: left .45s ease, top .45s ease, width .45s ease, height .45s ease, opacity .45s ease;
+}
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.stack { position: relative; width: 100%; aspect-ratio: 481 / 362; }
+[data-pos="left"]   { left: 0;     top: 15.5%; width: 36%;   height: 84%; z-index: 1; }
+[data-pos="center"] { left: 20.4%; top: 0;     width: 56.7%; height: 88%; z-index: 3; }
+[data-pos="right"]  { left: 61.3%; top: 15.5%; width: 38.7%; height: 84%; z-index: 2; }
+[data-pos="hidden"] { left: 30%; top: 6%; width: 40%; height: 80%; z-index: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.socials { display: flex; gap: 12px; }
+.socials a { display: block; line-height: 0; border-radius: 50%; }
+.socials a:hover { transform: translateY(-2px); }
+.socials a { transition: transform .2s ease; }
+.socials svg { width: 32px; height: 32px; display: block; }
+.more { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 1px; text-decoration: none; font-size: .8rem; font-weight: 400; color: inherit; padding: 4px 0 0 8px; }
+.more svg { width: 62px; height: 12px; display: block; }
+.more:hover svg { transform: translateX(4px); }
+.more svg { transition: transform .2s ease; }
+.btn-dark {
+  display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+  background: #262628; color: var(--white); font: 400 1rem var(--f-body);
+  padding: 0 28px; min-height: 46px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-dark:hover { background: #38383b; }
+
+/* ---------- Home ---------- */
+.hero-home {
+  position: relative; isolation: isolate;
+  background: #0e0e10 url(images/texture.jpg) center / cover;
+  padding-top: calc(var(--hdr) + clamp(28px, 7.5vw, 96px));
+  padding-bottom: clamp(40px, 7vw, 92px);
+}
+.hero-home::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.16) .9px, transparent 1.3px) 0 0 / 4px 4px,
+    linear-gradient(180deg, rgba(8,8,10,.5), rgba(8,8,10,.2) 55%, rgba(12,12,14,.92));
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 481px) minmax(0, 490px); justify-content: center; align-items: center; gap: clamp(32px, 9vw, 116px); }
+.intro h1 { font-weight: 800; font-size: clamp(2.1rem, 4.4vw, 3.45rem); line-height: 1.04; letter-spacing: -.012em; }
+.intro p { margin-top: 20px; font-size: clamp(.95rem, 1.3vw, 1.05rem); line-height: 1.55; color: var(--soft); }
+.intro .socials { justify-content: flex-end; margin-top: clamp(24px, 5vw, 60px); }
+.poster-img img { object-position: 50% 0; }
+.home-art { min-width: 0; }
+.car { position: relative; min-width: 0; }
+.car-btn { position: absolute; z-index: 5; top: 56%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(12,12,14,.85); color: var(--white); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.car-btn svg { width: 16px; height: 16px; display: block; }
+.car-btn:hover { background: #38383b; }
+.car-prev { left: -48px; }
+.car-next { right: -48px; }
+@media (max-width: 1100px) {
+  .car-prev { left: 6px; }
+  .car-next { right: 6px; }
+  .car-btn { background: rgba(12,12,14,.7); }
+}
+.tiles {
+  display: grid; gap: clamp(14px, 2vw, 28px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  padding-block: 28px 56px;
+}
+.tile {
+  display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+  column-gap: 12px; padding: 12px; min-height: 190px;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.timg { grid-row: 1 / 4; min-height: 0; display: block; }
+.timg img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #000; }
+.tile h2 { font-weight: 800; font-size: clamp(1.9rem, 2.8vw, 2.45rem); line-height: 1; letter-spacing: -.01em; margin-bottom: 8px; }
+.tile p { font-size: .78rem; line-height: 1.35; color: var(--soft); }
+.tile .more { justify-self: end; align-self: end; }
+
+/* ---------- About ---------- */
+.banner { position: relative; height: clamp(230px, 34.8vw, 456px); background: #000; overflow: hidden; isolation: isolate; }
+.banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 40%; z-index: -1; }
+.banner .name { position: absolute; inset: 0; padding: var(--hdr) 19% 0 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; }
+.banner .name span:first-child { font-weight: 800; font-size: clamp(1.9rem, 4.3vw, 3.45rem); line-height: 1; }
+.banner .name span:last-child { font-weight: 800; font-size: clamp(1.4rem, 3.1vw, 2.5rem); line-height: 1.05; }
+.banner .socials { position: absolute; bottom: 14px; right: max(var(--gutter), env(safe-area-inset-right, 0px)); background: rgba(0,0,0,.62); padding: 5px 7px; }
+.about-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 316px); gap: clamp(24px, 3vw, 32px); align-items: start; padding-block: 32px 64px; }
+.lead { font-size: clamp(1rem, 1.75vw, 1.4rem); line-height: 1.14; font-weight: 300; }
+.skills { background: var(--paper); color: var(--black); border-radius: 18px; padding: 22px 22px 26px; margin-top: 36px; }
+.skills h2 { font-weight: 800; font-size: 1.3rem; line-height: 1.2; margin-bottom: 6px; }
+.skills p { font-weight: 400; font-size: clamp(.95rem, 1.45vw, 1.1rem); line-height: 1.22; }
+.discover { display: block; color: inherit; text-decoration: none; position: relative; border: 1px solid var(--line); aspect-ratio: 316 / 418; overflow: hidden; background: #222; }
+.discover > img { width: 100%; height: 100%; object-fit: cover; }
+.discover .box { position: absolute; left: 20%; top: 47%; width: 63%; min-height: 34%; background: var(--white); color: var(--black); padding: 14px 14px 10px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; }
+.discover .box strong { font-weight: 800; font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 1.02; letter-spacing: -.01em; }
+.discover .box .more { align-self: flex-end; color: var(--black); }
+
+/* ---------- Projects ---------- */
+.proj-hero { padding-top: calc(var(--hdr) + clamp(28px, 5vw, 64px)); padding-bottom: clamp(30px, 5vw, 56px); border-bottom: 1px solid var(--line); }
+.proj-grid { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 481px); gap: clamp(28px, 5vw, 96px); align-items: center; justify-content: center; }
+.proj-grid h1, .detail h1 { font-weight: 800; letter-spacing: -.015em; }
+.proj-grid h1 { font-size: clamp(2.8rem, 5.4vw, 4.4rem); line-height: 1; margin-bottom: 16px; }
+.proj-grid p { font-size: clamp(.9rem, 1.2vw, 1rem); line-height: 1.2; }
+[data-carousel] { touch-action: pan-y; }
+.plist { display: grid; gap: clamp(14px, 2vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); padding-block: 36px 64px; }
+.pcard {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "t d" "i d"; column-gap: 12px; padding: 14px;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.pcard h2 { grid-area: t; font-weight: 800; font-size: clamp(1.7rem, 2.5vw, 2.3rem); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 8px; white-space: nowrap; }
+.pcard h2 a { text-decoration: none; }
+.pimg { grid-area: i; display: block; }
+.pimg img { width: 100%; aspect-ratio: 156 / 191; object-fit: cover; border: 1px solid #000; }
+.pcard .desc { grid-area: d; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+.pcard .desc p { font-size: .82rem; line-height: 1.2; color: var(--soft); }
+.pcard .more { align-self: flex-end; }
+
+/* ---------- Project detail ---------- */
+.detail { padding-top: calc(var(--hdr) + clamp(28px, 5vw, 64px)); padding-bottom: 64px; }
+.detail-grid { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 726px); gap: clamp(28px, 6vw, 96px); justify-content: center; align-items: center; }
+.detail h1 { font-size: clamp(2.5rem, 4.8vw, 3.9rem); line-height: .98; margin-bottom: 18px; }
+.detail h2 { font-weight: 800; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -.012em; margin: 32px 0 14px; }
+.detail p { font-size: clamp(.92rem, 1.25vw, 1rem); line-height: 1.22; }
+.back { display: inline-flex; align-items: center; gap: 14px; margin-top: 44px; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.back svg { width: 62px; height: 12px; transform: scaleX(-1); transition: transform .2s ease; }
+.back:hover svg { transform: scaleX(-1) translateX(4px); }
+.art-note { margin-top: 18px; font-size: .74rem; line-height: 1.35; color: var(--soft); }
+.solo { justify-self: center; width: min(100%, 400px); aspect-ratio: 3 / 4; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #222; }
+.solo img { width: 100%; height: 100%; object-fit: cover; }
+.art-stack { aspect-ratio: 726 / 540; }
+.art-stack .card img { object-position: top; }
+
+/* ---------- Image heroes (Blog, Contact) ---------- */
+.hero-img { position: relative; isolation: isolate; display: grid; place-items: center; text-align: center; min-height: clamp(250px, 29.8vw, 390px); padding: calc(var(--hdr) + 8px) max(var(--gutter), env(safe-area-inset-right, 0px)) 44px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.hero-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero-img::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8,8,10,.32); }
+.hero-img .band { background: rgba(0,0,0,.3); padding: 12px clamp(14px, 5vw, 70px) 16px; max-width: 100%; }
+.hero-img .socials { position: absolute; bottom: 14px; right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.blog-title { font-family: var(--f-thin); font-weight: 400; font-size: clamp(2.7rem, 6.6vw, 5.2rem); line-height: 1; text-transform: uppercase; letter-spacing: .01em; color: var(--white); }
+.blog-sub { font-family: var(--f-serif); font-size: clamp(.9rem, 1.35vw, 1.1rem); line-height: 1.25; margin-top: 4px; max-width: 660px; margin-inline: auto; }
+.contact-title { font-weight: 800; font-size: clamp(2.2rem, 4.9vw, 4rem); line-height: 1.05; letter-spacing: -.01em; }
+.contact-sub { font-weight: 400; font-size: clamp(.9rem, 1.35vw, 1.1rem); line-height: 1.2; margin-top: 6px; max-width: 610px; margin-inline: auto; }
+
+/* ---------- Blog ---------- */
+.blog-list { display: flex; flex-direction: column; gap: clamp(36px, 6vw, 72px); padding-block: clamp(32px, 6vw, 84px); }
+.blog-feature { display: grid; grid-template-columns: minmax(0, 455px) minmax(0, 550px); justify-content: center; align-items: center; }
+.blog-feature.flip { grid-template-columns: minmax(0, 550px) minmax(0, 455px); }
+.blog-feature.flip .post-card { order: -1; margin-left: 0; margin-right: -36px; }
+.photo { display: block; border: 1px solid var(--line); aspect-ratio: 455 / 415; overflow: hidden; background: #222; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; margin-top: 24px; }
+.gallery .photo { aspect-ratio: 4 / 5; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.post-card { position: relative; z-index: 2; margin-left: -36px; background: var(--white); color: var(--black); padding: 34px 34px 26px; box-shadow: 0 8px 28px rgba(0,0,0,.45); }
+.post-card h2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(1.6rem, 2.9vw, 2.3rem); line-height: 1.08; margin-bottom: 12px; }
+.post-card p { font-weight: 400; font-size: clamp(.9rem, 1.3vw, 1.02rem); line-height: 1.22; }
+.post-card .row { display: flex; justify-content: flex-end; margin-top: 18px; }
+.post-card .btn-dark { border-radius: 0; background: var(--black); border-color: var(--black); min-height: 34px; padding: 0 20px; font-size: .95rem; }
+.post-wrap { max-width: 880px; padding-top: calc(var(--hdr) + clamp(28px, 5vw, 64px)); padding-bottom: 64px; }
+.post-wrap h1 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; margin: 8px 0 22px; }
+.post-wrap .photo { aspect-ratio: 16 / 10; }
+.post-wrap .photo img { object-position: 50% 42%; }
+.post-wrap .gallery .photo { aspect-ratio: 4 / 5; }
+.post-wrap .gallery .photo img { object-position: 50% 50%; }
+.post-wrap p { font-size: 1.02rem; line-height: 1.5; margin-top: 24px; color: var(--soft); }
+.post-wrap .back { margin-top: 0; }
+
+/* ---------- Contact ---------- */
+.contact-body { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 345px); justify-content: space-between; gap: 40px clamp(32px, 8vw, 100px); padding-block: 36px 56px; align-items: start; }
+form { display: flex; flex-direction: column; gap: 16px; }
+.field { width: 100%; min-height: 50px; border: 1px solid #8c8c90; border-radius: 999px; background: var(--white); color: var(--black); font: 400 .95rem var(--f-body); padding: 0 20px; }
+.field::placeholder { color: #3a3a3d; opacity: 1; }
+textarea.field { min-height: 185px; border-radius: 24px; padding: 14px 20px; resize: vertical; }
+.field.short { max-width: 55%; }
+form .btn-dark { align-self: flex-start; min-width: 218px; }
+.notice { margin-top: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); font-size: .88rem; line-height: 1.4; color: var(--soft); }
+.notice[hidden] { display: none; }
+.notice p + p { margin-top: 8px; }
+.notice textarea { width: 100%; min-height: 110px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #555; background: #0c0c0e; color: var(--text); font: 400 .85rem/1.4 var(--f-body); resize: vertical; }
+.notice .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.notice .btn-dark { min-width: 0; min-height: 38px; padding: 0 18px; font-size: .88rem; }
+.mini { background: var(--white); color: var(--black); border-radius: 18px; padding: 22px 28px 26px; }
+.mini h2 { font-weight: 800; font-size: clamp(2.2rem, 3.3vw, 2.8rem); line-height: 1; margin-bottom: 8px; }
+.mini p { font-weight: 400; font-size: .95rem; line-height: 1.18; }
+.mini form { margin-top: 22px; gap: 10px; }
+.mini .btn-dark { align-self: stretch; }
+.mini .notice { background: #f2f2f0; color: var(--black); border-color: #bbb; }
+.mini .notice textarea { background: #fff; color: #000; border-color: #bbb; }
+.mini .notice .btn-dark { background: var(--black); }
+.contact-strip { border-top: 1px solid var(--line); background: var(--ink); }
+.contact-strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(28px, 11vw, 150px); padding-block: 20px; }
+.ci { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: clamp(1.05rem, 1.9vw, 1.55rem); line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
+.ci svg { width: 34px; height: 34px; flex: none; }
+
+/* ---------- Phone (pages 7-10 of the PDF) ---------- */
+@media (max-width: 720px) {
+  :root { --hdr: 0px; --r: 10px; }
+  .top { position: static; padding: 0; }
+  .frame { max-width: none; border: 0; background: var(--panel-2); flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .logo { padding: 14px max(var(--gutter), env(safe-area-inset-right, 0px)) 10px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+  .nav { justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px max(var(--gutter), env(safe-area-inset-right, 0px)) 10px max(var(--gutter), env(safe-area-inset-left, 0px)); }
+  .nav a { font-size: .78rem; }
+
+  .hero-home { padding-top: 22px; padding-bottom: 28px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .stack, .home-art { max-width: 440px; margin-inline: auto; }
+  .home-art { width: 100%; }
+  .home-art .stack { max-width: none; }
+  .intro p { font-size: .88rem; line-height: 1.4; margin-top: 12px; }
+  .intro .socials { margin-top: 18px; }
+  .socials svg { width: 26px; height: 26px; }
+
+  .tiles { grid-template-columns: 1fr 1fr; padding-block: 18px 40px; gap: 12px; }
+  .tile { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; padding: 0 0 10px; min-height: 0; }
+  .timg { grid-row: auto; aspect-ratio: 197 / 107; }
+  .timg img { border: 0; border-bottom: 1px solid var(--line); }
+  .tile h2, .tile p, .tile .more { margin-inline: 8px; }
+  .tile h2 { font-size: 1.55rem; margin-top: 6px; margin-bottom: 4px; }
+  .tile p { font-size: .7rem; }
+  .tile:last-child { grid-column: 1 / -1; }
+  .tile:last-child .timg { aspect-ratio: 16 / 7; }
+
+  .banner { height: 210px; }
+  .banner .name { padding-right: 7%; }
+  .banner .socials { bottom: 8px; padding: 3px 5px; }
+  .about-body { grid-template-columns: minmax(0, 1fr); padding-block: 22px 44px; gap: 22px; }
+  .lead { font-size: .94rem; line-height: 1.28; }
+  .skills { margin-top: 20px; padding: 16px 16px 20px; }
+  .skills h2 { font-size: 1.15rem; }
+  .skills p { font-size: .88rem; }
+  .discover { aspect-ratio: 2 / 1; }
+  .discover .box { left: 14%; top: 16%; width: 64%; min-height: 58%; }
+
+  .proj-hero { padding-top: 24px; }
+  .proj-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .proj-grid p { font-size: .88rem; }
+  .car-btn { width: 32px; height: 32px; }
+  .plist { padding-block: 24px 44px; }
+  .pcard { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "i" "d"; }
+  .pimg { margin-bottom: 10px; }
+  .pimg img { aspect-ratio: 16 / 10; }
+  .pcard .desc p { font-size: .88rem; }
+
+  .detail { padding-top: 24px; padding-bottom: 44px; }
+  .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .detail-grid .art { order: -1; }
+  .back { margin-top: 28px; }
+  .solo { width: min(100%, 320px); }
+
+  .hero-img { min-height: 210px; padding-top: 24px; padding-bottom: 40px; }
+  .hero-img .socials { bottom: 8px; }
+  .blog-list { padding-block: 24px 40px; gap: 36px; }
+  .blog-feature, .blog-feature.flip { grid-template-columns: minmax(0, 1fr); }
+  .photo { aspect-ratio: 4 / 3.4; }
+  .post-card, .blog-feature.flip .post-card { order: 0; margin: -36px 12px 0; padding: 22px 20px 18px; }
+  .post-wrap { padding-top: 24px; }
+
+  .contact-body { grid-template-columns: minmax(0, 1fr); padding-block: 26px 36px; gap: 26px; }
+  .field.short { max-width: 70%; }
+  form .btn-dark { min-width: 150px; }
+  .mini { padding: 18px 18px 22px; }
+  .contact-strip .wrap { padding-block: 16px; gap: 10px 28px; }
+  .ci svg { width: 26px; height: 26px; }
+}
+@media (max-width: 360px) {
+  .tiles { grid-template-columns: 1fr; }
+  .nav a { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .more svg, .back svg { transition: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="igg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".62" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-ig" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="url(#igg)"/><rect x="9" y="9" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="16" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="20.2" cy="11.8" r="1" fill="#fff"/></symbol>
+  <symbol id="i-x" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#140b2c"/><path d="M10.5 10.5l11 11M21.5 10.5l-11 11" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1d4ed8"/><path d="M17.4 25v-8h2.6l.4-3.1h-3v-2c0-.9.3-1.5 1.6-1.5h1.5V7.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.6H12V17h2.6v8z" fill="#fff"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 64 12"><path d="M0 6h62M56 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M11.5 10.5c0-.6.5-1 1-1h2.3l1 3.2-1.5 1.1c.9 1.8 2.3 3.2 4.1 4.1l1.1-1.5 3.2 1v2.3c0 .6-.4 1-1 1-6.1-.2-10.2-4.3-10.2-10.2z" fill="#fff"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="9.5" y="11.5" width="15" height="11" rx="1.6" fill="#fff"/><path d="M10.5 12.8l6.5 5 6.5-5" fill="none" stroke="#0c0c0e" stroke-width="1.4"/></symbol>
+</svg>
+
+<div class="site">
+  <header class="top">
+    <div class="frame">
+      <a class="logo" href="#home" aria-label="Honey Vyz Folio, home">
+        <span class="logo-1">Honey Vyz Folio</span>
+        <span class="logo-2">Honey Vyz Projects</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#blog" data-nav="blog">Blog</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" style="outline:0">
+
+    <!-- HOME -->
+    <section class="page" data-route="home" hidden>
+      <div class="hero-home">
+        <div class="wrap hero-grid">
+          <div class="home-art">
+            <div class="stack" data-carousel="home" role="group" aria-label="Photos. Tap one to open it, swipe to see more.">
+              <a class="card poster-img" data-pos="left" href="#projects" aria-label="Open Projects" draggable="false">
+                <picture>
+                  <source media="(max-width:720px)" srcset="images/mycelium.jpg">
+                  <img src="images/poster-zoom.jpg" alt="Project Oasis research poster, zoomed in on the title and prototype" draggable="false">
+                </picture>
+              </a>
+              <a class="card" data-pos="center" href="#about" aria-label="Open About me" draggable="false"><img src="images/grad-selfie.jpg" alt="Vyckrntz in a graduation cap, taking a mirror photo with a camera" draggable="false"></a>
+              <a class="card" data-pos="right" href="#projects" aria-label="Open Projects" draggable="false"><img src="images/proto-crowd.jpg" alt="The Project Oasis prototype with its LCD readout on display" draggable="false"></a>
+              <a class="card" data-pos="hidden" href="#post-cat" aria-label="Open blog post: Meet My Little Furry Friend" draggable="false"><img src="images/cat.jpg" alt="A cream and white long-haired cat resting its paws on a laptop keyboard" style="object-position:50% 35%" draggable="false"></a>
+              <a class="card" data-pos="hidden" href="#projects" aria-label="Open Projects" draggable="false"><img src="images/painting.jpg" alt="Watercolor and ink painting of a desk corner with two monitors, a lamp, shelf plants and an office chair" draggable="false"></a>
+            </div>
+          </div>
+          <div class="intro">
+            <h1>Vyckrntz Solimen Portfolio</h1>
+            <p class="j">Welcome to Honey Vyz Folio! This is my personal space where I share who I am, what I create, and the experiences that shape my journey. Feel free to explore and get to know me through my projects, stories, and interests.</p>
+            <div class="socials" aria-label="Social profiles">
+              <a href="https://www.instagram.com/vyckrntz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @vyckrntz"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap tiles">
+        <article class="tile">
+          <a class="timg" href="#about" aria-label="Open About"><img src="images/grad-seated.jpg" alt="Vyckrntz seated in graduation robes holding a certificate" loading="lazy" decoding="async" style="object-position:50% 20%"></a>
+          <h2>About</h2>
+          <p class="j">Get to know me, my interests, personality, and experiences that continue to shape who I am.</p>
+          <a class="more" href="#about"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="tile">
+          <a class="timg" href="#projects" aria-label="Open Projects"><picture>
+            <source media="(max-width:720px)" srcset="images/painting.jpg">
+            <img src="images/poster-zoom.jpg" alt="Project Oasis research poster, zoomed in on the title and prototype" loading="lazy" decoding="async" style="object-position:50% 0">
+          </picture></a>
+          <h2>Projects</h2>
+          <p class="j">A collection of my works, ideas, and projects that showcase my creativity, skills, and learning journey.</p>
+          <a class="more" href="#projects"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="tile">
+          <a class="timg" href="#blog" aria-label="Open Blog"><img src="images/piano.jpg" alt="Piano keys above a folding keyboard stand" loading="lazy" decoding="async"></a>
+          <h2>Blog</h2>
+          <p class="j">A space for my thoughts, experiences, and reflections on the things I learn and discover along the way.</p>
+          <a class="more" href="#blog"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" data-route="about" hidden>
+      <div class="banner">
+        <img src="images/about-banner.jpg" alt="Portrait of Vyckrntz resting her head on her hand">
+        <div class="name"><span>Vyckrntz</span><span>Solimen</span></div>
+        <div class="socials" aria-label="Social profiles">
+          <a href="https://www.instagram.com/vyckrntz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @vyckrntz"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+        </div>
+      </div>
+      <div class="wrap about-body">
+        <div class="about-copy">
+          <p class="lead j">Hi! I’m Vyckrntz, a curious and goal-oriented individual who enjoys exploring new things, learning from experiences, and discovering different interests. I value creativity, personal growth, and continuous learning. I believe that every experience is an opportunity to improve, gain new perspectives, and become a better version of myself.</p>
+          <div class="skills">
+            <h2>Skills &amp; Experience</h2>
+            <p class="j">I have developed skills in writing, communication, leadership, teamwork, and organization through my academic and extracurricular experiences. As a former Sports Editor of The Verdant Lens, I gained experience in writing articles, editing content, and working with a team. My involvement in school organizations and activities has also helped me become more responsible, adaptable, and confident in taking initiative.</p>
+          </div>
+        </div>
+        <a class="discover" href="#blog" aria-label="Discover more on the blog">
+          <img src="images/orchid.jpg" alt="White orchid blooms" loading="lazy" decoding="async">
+          <span class="box"><strong>Discover More</strong><span class="more"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="page" data-route="projects" hidden>
+      <div class="proj-hero">
+        <div class="wrap proj-grid">
+          <div>
+            <h1>Projects</h1>
+            <p class="j">Explore a collection of my academic and personal projects, from research and scientific investigations to creative and digital works. Each project represents an opportunity to apply what I’ve learned, develop new skills, and turn ideas into something meaningful.</p>
+          </div>
+          <div class="stack carousel" data-carousel="projects" role="group" aria-label="Project photos. Swipe or tap a side photo to browse.">
+            <a class="card" data-pos="left" href="#project-oasis" aria-label="Project 2: Project Oasis" draggable="false"><img src="images/proto-crowd.jpg" alt="Project Oasis prototype with its LCD readout" draggable="false"></a>
+            <a class="card" data-pos="center" href="#project-painting" aria-label="Project 1: Watercolor desk painting" draggable="false"><img src="images/painting.jpg" alt="Watercolor and ink painting of a desk corner with two monitors, a lamp, shelf plants and an office chair" draggable="false"></a>
+            <a class="card" data-pos="right" href="#project-mycelium" aria-label="Project 3: Mycelium composite research" draggable="false"><img src="images/mycelium.jpg" alt="Oyster mushrooms growing from a mycelium block" draggable="false"></a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap plist">
+        <article class="pcard">
+          <h2><a href="#project-painting">Project 1</a></h2>
+          <a class="pimg" href="#project-painting" aria-label="Open Project 1"><img src="images/painting.jpg" alt="Watercolor and ink painting of a desk corner with two monitors, a lamp, shelf plants and an office chair" loading="lazy" decoding="async"></a>
+          <div class="desc">
+            <p class="j">A watercolor and ink painting of a cozy workspace: a corner desk with two monitors, a glowing lamp, plants on a floating shelf and a chair by the window. This project is about slowing down, observing, and turning an everyday corner into art.</p>
+            <a class="more" href="#project-painting"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="pcard">
+          <h2><a href="#project-oasis">Project 2</a></h2>
+          <a class="pimg" href="#project-oasis" aria-label="Open Project 2"><img src="images/proto-soil.jpg" alt="Project Oasis prototype standing in a planter of soil" loading="lazy" decoding="async"></a>
+          <div class="desc">
+            <p class="j">An automated smog detection and sprinkler system designed to monitor air quality and activate water misting when pollution levels rise. This project aims to protect agricultural crops through sensor-based monitoring and automated response.</p>
+            <a class="more" href="#project-oasis"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="pcard">
+          <h2><a href="#project-mycelium">Project 3</a></h2>
+          <a class="pimg" href="#project-mycelium" aria-label="Open Project 3"><img src="images/mycelium.jpg" alt="Oyster mushrooms growing from a mycelium block" loading="lazy" decoding="async"></a>
+          <div class="desc">
+            <p class="j">A research project exploring ways to improve the water resistance and durability of mycelium-based composites through natural coatings. It aims to develop a more sustainable and eco-friendly alternative to conventional packaging materials.</p>
+            <a class="more" href="#project-mycelium"><span>More</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECT: OASIS -->
+    <section class="page detail" data-route="project-oasis" hidden>
+      <div class="wrap detail-grid">
+        <div>
+          <h1>Project Oasis</h1>
+          <p class="j">An Arduino-powered agricultural protection system that monitors air quality and automatically activates a micro-mist sprinkler to help reduce airborne pollutants around crops.</p>
+          <h2>Purpose &amp; Outcome</h2>
+          <p class="j">To protect crops from harmful air pollution while conserving water through automated misting. The project aims to provide farmers with an affordable, accessible, and sustainable crop protection solution.</p>
+          <a class="back" href="#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Back to Projects</span></a>
+        </div>
+        <div class="art">
+          <div class="stack art-stack" data-carousel="oasis" role="group" aria-label="Project Oasis photos and research poster">
+            <figure class="card" data-pos="left"><img src="images/proto-soil.jpg" alt="Project Oasis prototype in a planter of soil"></figure>
+            <figure class="card" data-pos="center"><img src="images/poster.jpg" alt="Research poster: Optimized Agricultural Smog Inspection and Sprinkler System for Enhanced Crop Protection"></figure>
+            <figure class="card" data-pos="right"><img src="images/proto-crowd.jpg" alt="Project Oasis prototype shown to a crowd, LCD reading normal air quality"></figure>
+          </div>
+          <p class="art-note">Research poster: Optimized Agricultural Smog Inspection and Sprinkler System for Enhanced Crop Protection. De Jesus, C. J. C., Dupo, E. N., Layao, R. T. A., Macadangdang, D. Q. &amp; Solimen, V. A.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT: PAINTING -->
+    <section class="page detail" data-route="project-painting" hidden>
+      <div class="wrap detail-grid">
+        <div>
+          <h1>Watercolor Desk</h1>
+          <p class="j">A watercolor and ink painting of a cozy workspace: a corner desk with two monitors, a glowing lamp, plants on a floating shelf and a chair by the window. This project is about slowing down, observing, and turning an everyday corner into art.</p>
+          <h2>Purpose &amp; Outcome</h2>
+          <p class="j">To practice observation and color by turning an everyday corner into a finished painting, using ink linework and layered watercolor washes.</p>
+          <a class="back" href="#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Back to Projects</span></a>
+        </div>
+        <div class="art"><figure class="solo" style="margin:0"><img src="images/painting.jpg" alt="Watercolor and ink painting of a desk corner with two monitors, a lamp, shelf plants and an office chair"></figure></div>
+      </div>
+    </section>
+
+    <!-- PROJECT: MYCELIUM -->
+    <section class="page detail" data-route="project-mycelium" hidden>
+      <div class="wrap detail-grid">
+        <div>
+          <h1>Mycelium Research</h1>
+          <p class="j">A research project exploring ways to improve the water resistance and durability of mycelium-based composites through natural coatings. It aims to develop a more sustainable and eco-friendly alternative to conventional packaging materials.</p>
+          <h2>Purpose &amp; Outcome</h2>
+          <p class="j">To make mycelium-based composites more water resistant and durable using natural coatings, offering a sustainable, eco-friendly option in place of conventional packaging.</p>
+          <a class="back" href="#projects"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Back to Projects</span></a>
+        </div>
+        <div class="art"><figure class="solo" style="margin:0"><img src="images/mycelium.jpg" alt="Oyster mushrooms growing from a mycelium block"></figure></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="page" data-route="blog" hidden>
+      <div class="hero-img">
+        <img src="images/skyline.jpg" alt="">
+        <div class="band">
+          <h1 class="blog-title">The Blog</h1>
+          <p class="blog-sub">A collection of my thoughts, experiences, and reflections on learning, creativity, personal growth, and the things that inspire me.</p>
+        </div>
+        <div class="socials" aria-label="Social profiles">
+          <a href="https://www.instagram.com/vyckrntz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @vyckrntz"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+        </div>
+      </div>
+      <div class="wrap blog-list" id="blog-list"></div>
+    </section>
+
+    <!-- Blog post pages are built from the POSTS list in the script below -->
+    <div id="post-pages"></div>
+
+    <!-- CONTACT -->
+    <section class="page" data-route="contact" hidden>
+      <div class="hero-img">
+        <img src="images/office.jpg" alt="">
+        <div class="band">
+          <h1 class="contact-title">Contact Me</h1>
+          <p class="contact-sub">Have questions, ideas, or opportunities to share? Feel free to reach out! I’d love to connect, hear from you, and explore new possibilities.</p>
+        </div>
+        <div class="socials" aria-label="Social profiles">
+          <a href="https://www.instagram.com/vyckrntz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @vyckrntz"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+        </div>
+      </div>
+      <div class="wrap contact-body">
+        <form data-contact="full" novalidate aria-label="Contact form">
+          <label class="sr" for="c-name">Name</label>
+          <input class="field short" id="c-name" name="name" type="text" placeholder="Name" autocomplete="name">
+          <label class="sr" for="c-email">Email</label>
+          <input class="field" id="c-email" name="email" type="email" placeholder="Email" autocomplete="email">
+          <label class="sr" for="c-msg">Message</label>
+          <textarea class="field" id="c-msg" name="message" placeholder="Message"></textarea>
+          <button class="btn-dark" type="submit">Submit</button>
+          <div class="notice" role="status" aria-live="polite" hidden></div>
+        </form>
+        <aside class="mini">
+          <h2>My Blog</h2>
+          <p class="j">Have something to say? I'd love to hear from you! Whether it's a question, suggestion, collaboration, or simply a hello, feel free to leave me a message. I'll be happy to connect with you!</p>
+          <form data-contact="quick" novalidate aria-label="Quick message">
+            <label class="sr" for="q-msg">Message</label>
+            <input class="field" id="q-msg" name="message" type="text" placeholder="Message">
+            <button class="btn-dark" type="submit">Submit</button>
+            <div class="notice" role="status" aria-live="polite" hidden></div>
+          </form>
+        </aside>
+      </div>
+      <div class="contact-strip">
+        <div class="wrap">
+          <a class="ci" href="mailto:hvzvyz@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>hvzvyz@gmail.com</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  document.documentElement.lang = 'en';
+  var EMAIL = 'hvzvyz@gmail.com';
+  /* Blog posts. Edit the text here; the blog list and each post page are built from it. */
+  var POSTS = [
+    { slug: 'post-cat', title: 'Meet My Little Furry Friend', pos: '50% 38%',
+      excerpt: 'Life feels a little brighter with a cat around. From their random zoomies to their funny sleeping positions, cats have a way of making ordinary days more entertaining. In this little corner of my blog, I’d love to share some moments, pictures, and stories about my furry companion. After all, even the smallest moments with them can become the sweetest memories.',
+      body: ['Life feels a little brighter with a cat around. From their random zoomies to their funny sleeping positions, cats have a way of making ordinary days more entertaining. In this little corner of my blog, I’d love to share some moments, pictures, and stories about my furry companion. After all, even the smallest moments with them can become the sweetest memories.'],
+      images: [['images/cat.jpg', 'A cream and white long-haired cat resting its paws on a laptop keyboard']] },
+    { slug: 'post-coding', title: 'Coding, Lately', pos: '50% 50%',
+      excerpt: 'Most of my days have some code in them right now. Some of it works on the first try. Most of it doesn’t, and that’s part of the fun.',
+      body: ['Most of my days have some code in them right now. Some of it works on the first try. Most of it doesn’t, and that’s part of the fun.', 'I’m still learning, still breaking things, and still figuring out how all the pieces fit. I’ll share more here when there’s something worth showing.'],
+      images: [['images/proto-soil.jpg', 'A prototype with a small screen standing in a planter of soil']] },
+    { slug: 'post-photos', title: 'Photo Dump', pos: '50% 40%',
+      excerpt: 'A few frames from the camera roll. Nothing planned, just things that caught my eye.',
+      body: ['A few frames from the camera roll. Nothing planned, just things that caught my eye.', 'Flowers, keys, and a mushroom or two. More photos will land here as I take them.'],
+      images: [['images/orchid.jpg', 'White orchid blooms'], ['images/piano.jpg', 'Piano keys above a folding keyboard stand'], ['images/mycelium.jpg', 'Oyster mushrooms growing from a mycelium block']] },
+    { slug: 'post-learning', title: 'Notes on Learning', pos: '50% 30%',
+      excerpt: 'Not everything I learn comes from a classroom. Some of it comes from building, trying, and getting it wrong first.',
+      body: ['Not everything I learn comes from a classroom. Some of it comes from building, trying, and getting it wrong first.', 'These are small notes to my future self about what worked, what didn’t, and what I want to try next.'],
+      images: [['images/painting.jpg', 'Watercolor and ink painting of a desk corner with two monitors, a lamp, shelf plants and an office chair']] }
+  ];
+  (function buildPosts() {
+    var ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+    var list = document.getElementById('blog-list');
+    var host = document.getElementById('post-pages');
+    var listHtml = '', pagesHtml = '';
+    POSTS.forEach(function (p, i) {
+      listHtml += '<article class="blog-feature' + (i % 2 ? ' flip' : '') + '">' +
+        '<a class="photo" href="#' + p.slug + '" aria-label="Read: ' + p.title + '"><img src="' + p.images[0][0] + '" alt="' + p.images[0][1] + '" style="object-position:' + p.pos + '" loading="lazy" decoding="async"></a>' +
+        '<div class="post-card"><h2>' + p.title + '</h2><p class="j">' + p.excerpt + '</p>' +
+        '<div class="row"><a class="btn-dark" href="#' + p.slug + '">View Post</a></div></div></article>';
+      var rest = p.images.slice(1).map(function (im) {
+        return '<div class="photo"><img src="' + im[0] + '" alt="' + im[1] + '" loading="lazy" decoding="async"></div>';
+      }).join('');
+      pagesHtml += '<section class="page" data-route="' + p.slug + '" hidden><div class="wrap post-wrap">' +
+        '<a class="back" href="#blog">' + ARROW + '<span>Back to Blog</span></a>' +
+        '<h1>' + p.title + '</h1>' +
+        '<div class="photo"><img src="' + p.images[0][0] + '" alt="' + p.images[0][1] + '" decoding="async"></div>' +
+        p.body.map(function (t) { return '<p class="j">' + t + '</p>'; }).join('') +
+        (rest ? '<div class="gallery">' + rest + '</div>' : '') +
+        '</div></section>';
+    });
+    list.innerHTML = listHtml;
+    host.outerHTML = pagesHtml;
+  })();
+
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var main = document.getElementById('main');
+  var valid = pages.map(function (p) { return p.dataset.route; });
+  var parent = { 'project-oasis': 'projects', 'project-painting': 'projects', 'project-mycelium': 'projects' };
+  var first = true;
+
+  function show() {
+    var r = (location.hash || '').replace(/^#/, '') || 'home';
+    if (valid.indexOf(r) < 0) r = 'home';
+    pages.forEach(function (p) { p.hidden = p.dataset.route !== r; });
+    var active = /^post-/.test(r) ? 'blog' : (parent[r] || r);
+    navLinks.forEach(function (a) {
+      if (a.dataset.nav === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (!first) { try { window.scrollTo(0, 0); main.focus({ preventScroll: true }); } catch (e) {} }
+    first = false;
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  /* Swipeable photo stacks. Swipe or drag to browse; the < and > buttons do the same.
+     Home: tapping any photo opens its page. Projects: tapping a side photo brings it to the front. */
+  function carousel(car, sideRotates) {
+    var slides = Array.prototype.slice.call(car.querySelectorAll('.card'));
+    var order = slides.map(function (_, i) { return i; }), names = ['left', 'center', 'right'];
+    var x0 = null, dragged = false;
+    var paint = function () { order.forEach(function (s, i) { slides[s].dataset.pos = i < 3 ? names[i] : 'hidden'; }); };
+    var next = function () { order.push(order.shift()); paint(); };
+    var prev = function () { order.unshift(order.pop()); paint(); };
+    paint();
+    var wrap = document.createElement('div');
+    wrap.className = 'car';
+    car.parentNode.insertBefore(wrap, car);
+    wrap.appendChild(car);
+    var chev = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    var mk = function (cls, label, d, fn) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'car-btn ' + cls; b.setAttribute('aria-label', label); b.innerHTML = chev(d);
+      b.addEventListener('click', fn); wrap.appendChild(b);
+    };
+    mk('car-prev', 'Previous photo', 'M10 2L4 8l6 6', prev);
+    mk('car-next', 'Next photo', 'M6 2l6 6-6 6', next);
+    car.addEventListener('click', function (e) {
+      var a = e.target.closest('.card'); if (!a) return;
+      if (dragged) { e.preventDefault(); dragged = false; return; }
+      if (!sideRotates) return;
+      if (a.dataset.pos === 'left') { e.preventDefault(); prev(); }
+      else if (a.dataset.pos === 'right') { e.preventDefault(); next(); }
+    });
+    car.addEventListener('pointerdown', function (e) { x0 = e.clientX; dragged = false; });
+    car.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { dragged = true; if (dx < 0) next(); else prev(); }
+    });
+    car.addEventListener('pointercancel', function () { x0 = null; });
+    car.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function (c) {
+    carousel(c, c.dataset.carousel !== 'home');
+  });
+
+  /* Contact forms. The page has nowhere to deliver a message, so it prepares one to copy or open in email. */
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-contact]'), function (f) {
+    var note = f.querySelector('.notice');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var full = f.dataset.contact === 'full';
+      var name = full ? f.elements.name.value.trim() : '';
+      var email = full ? f.elements.email.value.trim() : '';
+      var msg = f.elements.message.value.trim();
+      var bad = !msg || (full && (!name || !/^\S+@\S+\.\S+$/.test(email)));
+      note.hidden = false;
+      if (bad) {
+        note.textContent = full ? 'Please add your name, a valid email, and your message first.' : 'Please type your message first.';
+        return;
+      }
+      var text = (full ? 'From: ' + name + ' <' + email + '>\n\n' : '') + msg;
+      var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Message from my portfolio') + '&body=' + encodeURIComponent(text);
+      note.innerHTML = '<p>This page can’t send messages by itself yet. Copy your message and email it to <strong>' + EMAIL + '</strong>.</p>' +
+        '<textarea readonly aria-label="Your message">' + esc(text) + '</textarea>' +
+        '<div class="acts"><button type="button" class="btn-dark" data-copy>Copy message</button>' +
+        '<a class="btn-dark" href="' + href + '">Open in email app</a></div><p data-copied hidden>Copied.</p>';
+      var ta = note.querySelector('textarea');
+      note.querySelector('[data-copy]').addEventListener('click', function () {
+        var done = function () { note.querySelector('[data-copied]').hidden = false; };
+        var fallback = function () { ta.focus(); ta.select(); };
+        try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+      });
+    });
+  });
+})();
+</script>
+
+</body></html>
